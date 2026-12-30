@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; }
+body { background: #153e32; color: #f4efdc; font-family: Archivo, system-ui, sans-serif; }
+h1, h2, h3, h4, .display { font-stretch: 70%; font-weight: 800; line-height: 1.1; }
+select, input { color-scheme: light; }
+:focus-visible { outline: 3px solid #ffc233; }

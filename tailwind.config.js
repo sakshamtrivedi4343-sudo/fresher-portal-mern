@@ -1,0 +1,1 @@
+export default { darkMode: 'class', content: ['./index.html', './src/**/*.{js,jsx}'], theme: { extend: { fontFamily: { sans: ['Archivo', 'system-ui', 'sans-serif'] }, colors: { green: '#153e32', deep: '#0f3529', cream: '#f4efdc', paper: '#faf7ea', coral: '#ff6b4a', pink: '#ff93bd', sun: '#ffc233', mint: '#7bdcb0' } } } };

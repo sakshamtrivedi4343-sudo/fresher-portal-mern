@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANIT Bhopal - B.Tech Scheme</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    animation: { fadeIn: 'fadeIn 0.5s ease-out' },
+                    keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } },
+                    colors: {
+                        brand: {
+                            blue: '#2563eb',
+                            dark: '#0f172a',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        
+        /* Glass Navbar */
+        .glass-nav { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border-bottom: 1px solid #e2e8f0; 
+        }
+        
+        /* Custom Scrollbar */
+        .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
+        
+        /* Modal Animation */
+        .modal { opacity: 0; visibility: hidden; transition: all 0.2s ease-in-out; }
+        .modal.show { opacity: 1; visibility: visible; }
+        .modal-content { transform: scale(0.95); transition: transform 0.2s ease-out; }
+        .modal.show .modal-content { transform: scale(1); }
+        
+        /* Interactive Rows */
+        tr.hover-row:hover td { color: #2563eb; background-color: #f1f5f9; }
+        tr.hover-row { transition: all 0.2s ease; cursor: pointer; }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+    <nav class="fixed top-0 left-0 w-full z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-4">
+                    <a href="../home.php" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 transition-colors" title="Back to Home">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </a>
+
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white p-1.5 rounded-lg shadow-sm border border-slate-200">
+                            <img src="../images/logo.png" alt="MANIT Logo" class="h-8 w-auto">
+                        </div>
+                        <div class="hidden sm:block">
+                            <h1 class="font-bold text-lg leading-none text-slate-800">NITB<span class="text-blue-600">Freshers</span></h1>
+                            <span class="text-[10px] text-slate-500 font-medium tracking-wider">STUDY PORTAL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="../index.php" class="hidden md:flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-full text-sm font-medium hover:bg-slate-800 transition-colors">
+                        <i data-lucide="log-in" class="w-4 h-4"></i> Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">B.Tech Scheme (Restructured)</h1>
+            <p class="text-slate-600">Academic Year 2024–25 Onwards</p>
+        </div>
+
+        <div class="flex justify-center mb-10">
+            <div class="bg-slate-200 p-1 rounded-full inline-flex">
+                <button onclick="showSemester('sem1')" id="btn-sem1" class="px-6 py-2 rounded-full font-semibold text-sm transition-all bg-white text-blue-600 shadow-sm">First Semester</button>
+                <button onclick="showSemester('sem2')" id="btn-sem2" class="px-6 py-2 rounded-full font-semibold text-sm transition-all text-slate-600 hover:text-slate-900">Second Semester</button>
+            </div>
+        </div>
+
+        <div id="sem1" class="animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                    <div class="bg-blue-600 p-5 text-white">
+                        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="atom" class="w-5 h-5"></i> GROUP MT</h3>
+                        <p class="text-xs opacity-90 mt-1 font-medium">Physics Cycle • Sections A, B, C, D, E</p>
+                    </div>
+                    <div class="overflow-x-auto scrollbar-thin flex-grow">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <tr><th class="px-4 py-3 w-24">Code</th><th class="px-4 py-3">Subject</th><th class="px-2 py-3 text-center w-12">Cr</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr onclick="openModal('MC 1101')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">MC 1101</td><td class="px-4 py-3 font-medium">Mathematics 1</td><td class="px-2 py-3 text-center font-bold text-blue-600">4</td></tr>
+                                <tr onclick="openModal('PY 1102')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">PY 1102</td><td class="px-4 py-3 font-medium">Engineering Physics</td><td class="px-2 py-3 text-center font-bold text-blue-600">3</td></tr>
+                                <tr onclick="openModal('CE 1103')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CE 1103</td><td class="px-4 py-3 font-medium">Engineering Mechanics</td><td class="px-2 py-3 text-center font-bold text-blue-600">4</td></tr>
+                                <tr onclick="openModal('ME 24104')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">ME 24104</td><td class="px-4 py-3 font-medium">Engineering Graphics</td><td class="px-2 py-3 text-center font-bold text-blue-600">1</td></tr>
+                                <tr onclick="openModal('CSE 24105')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CSE 24105</td><td class="px-4 py-3 font-medium">Comp. Prog. & Problem Solving</td><td class="px-2 py-3 text-center font-bold text-blue-600">2</td></tr>
+                                <tr onclick="openModal('HUM 24106')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">HUM 24106</td><td class="px-4 py-3 font-medium">Communication Skills</td><td class="px-2 py-3 text-center font-bold text-blue-600">1</td></tr>
+                                <tr class="bg-slate-50"><td colspan="3" class="px-4 py-2 text-[10px] font-bold uppercase text-slate-400 tracking-wider">Practicals</td></tr>
+                                <tr onclick="openModal('CE 24121')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">CE 24121</td><td class="px-4 py-3 text-slate-600">Engg. Mechanics Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('PHY 24122')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">PHY 24122</td><td class="px-4 py-3 text-slate-600">Physics Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('ME 24123')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">ME 24123</td><td class="px-4 py-3 text-slate-600">Engg. Graphics Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('CSE 24124')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">CSE 24124</td><td class="px-4 py-3 text-slate-600">Comp. Prog. Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('SAS 24141')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">SAS 24141</td><td class="px-4 py-3 text-slate-600">Life Skill / Health Ed.</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                    <div class="bg-emerald-600 p-5 text-white">
+                        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="flask-conical" class="w-5 h-5"></i> GROUP ST</h3>
+                        <p class="text-xs opacity-90 mt-1 font-medium">Chemistry Cycle • Sections F, G, H, I, J</p>
+                    </div>
+                    <div class="overflow-x-auto scrollbar-thin flex-grow">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <tr><th class="px-4 py-3 w-24">Code</th><th class="px-4 py-3">Subject</th><th class="px-2 py-3 text-center w-12">Cr</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr onclick="openModal('MC 1101')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">MC 1101</td><td class="px-4 py-3 font-medium">Mathematics 1</td><td class="px-2 py-3 text-center font-bold text-emerald-600">4</td></tr>
+                                <tr onclick="openModal('CHY 24107')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CHY 24107</td><td class="px-4 py-3 font-medium">Engg. Chemistry</td><td class="px-2 py-3 text-center font-bold text-emerald-600">3</td></tr>
+                                <tr onclick="openModal('EE 24108')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">EE 24108</td><td class="px-4 py-3 font-medium">Basic Electrical & Electronics</td><td class="px-2 py-3 text-center font-bold text-emerald-600">4</td></tr>
+                                <tr onclick="openModal('ME 24109')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">ME 24109</td><td class="px-4 py-3 font-medium">Manufacturing Science</td><td class="px-2 py-3 text-center font-bold text-emerald-600">1</td></tr>
+                                <tr onclick="openModal('CHY 24110')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CHY 24110</td><td class="px-4 py-3 font-medium">Environmental Science</td><td class="px-2 py-3 text-center font-bold text-emerald-600">2</td></tr>
+                                <tr onclick="openModal('BSE 24111')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">BSE 24111</td><td class="px-4 py-3 font-medium">Biology for Engineers</td><td class="px-2 py-3 text-center font-bold text-emerald-600">2</td></tr>
+                                <tr class="bg-slate-50"><td colspan="3" class="px-4 py-2 text-[10px] font-bold uppercase text-slate-400 tracking-wider">Practicals</td></tr>
+                                <tr onclick="openModal('CHY 24125')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">CHY 24125</td><td class="px-4 py-3 text-slate-600">Chemistry Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('EE 24126')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">EE 24126</td><td class="px-4 py-3 text-slate-600">Electrical & Elec. Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('ME 24127')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">ME 24127</td><td class="px-4 py-3 text-slate-600">Manufacturing Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('HUM 24128')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">HUM 24128</td><td class="px-4 py-3 text-slate-600">Language Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('SAS 24143')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">SAS 24143</td><td class="px-4 py-3 text-slate-600">NSS / Yoga</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="sem2" class="hidden animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                    <div class="bg-emerald-600 p-5 text-white">
+                        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="refresh-cw" class="w-5 h-5"></i> GROUP ST</h3>
+                        <p class="text-xs opacity-90 mt-1 font-medium">Chemistry Cycle • Sections A, B, C, D, E</p>
+                    </div>
+                    <div class="overflow-x-auto scrollbar-thin flex-grow">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <tr><th class="px-4 py-3 w-24">Code</th><th class="px-4 py-3">Subject</th><th class="px-2 py-3 text-center w-12">Cr</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr onclick="openModal('MC 1102')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">MC 1102</td><td class="px-4 py-3 font-medium">Mathematics 2</td><td class="px-2 py-3 text-center font-bold text-emerald-600">4</td></tr>
+                                <tr onclick="openModal('CHY 24107')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CHY 24107</td><td class="px-4 py-3 font-medium">Engg. Chemistry</td><td class="px-2 py-3 text-center font-bold text-emerald-600">3</td></tr>
+                                <tr onclick="openModal('EE 24108')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">EE 24108</td><td class="px-4 py-3 font-medium">Basic Electrical & Electronics</td><td class="px-2 py-3 text-center font-bold text-emerald-600">4</td></tr>
+                                <tr onclick="openModal('ME 24109')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">ME 24109</td><td class="px-4 py-3 font-medium">Manufacturing Science</td><td class="px-2 py-3 text-center font-bold text-emerald-600">1</td></tr>
+                                <tr onclick="openModal('CHY 24110')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CHY 24110</td><td class="px-4 py-3 font-medium">Environmental Science</td><td class="px-2 py-3 text-center font-bold text-emerald-600">2</td></tr>
+                                <tr onclick="openModal('BSE 24111')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">BSE 24111</td><td class="px-4 py-3 font-medium">Biology for Engineers</td><td class="px-2 py-3 text-center font-bold text-emerald-600">2</td></tr>
+                                <tr class="bg-slate-50"><td colspan="3" class="px-4 py-2 text-[10px] font-bold uppercase text-slate-400 tracking-wider">Practicals</td></tr>
+                                <tr onclick="openModal('CHY 24125')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">CHY 24125</td><td class="px-4 py-3 text-slate-600">Chemistry Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('EE 24126')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">EE 24126</td><td class="px-4 py-3 text-slate-600">Electrical & Elec. Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('ME 24127')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">ME 24127</td><td class="px-4 py-3 text-slate-600">Manufacturing Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('HUM 24128')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">HUM 24128</td><td class="px-4 py-3 text-slate-600">Language Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('SAS 24143')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">SAS 24143</td><td class="px-4 py-3 text-slate-600">NSS / Yoga</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full">
+                    <div class="bg-blue-600 p-5 text-white">
+                        <h3 class="font-bold text-lg flex items-center gap-2"><i data-lucide="refresh-cw" class="w-5 h-5"></i> GROUP MT</h3>
+                        <p class="text-xs opacity-90 mt-1 font-medium">Physics Cycle • Sections F, G, H, I, J</p>
+                    </div>
+                    <div class="overflow-x-auto scrollbar-thin flex-grow">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                                <tr><th class="px-4 py-3 w-24">Code</th><th class="px-4 py-3">Subject</th><th class="px-2 py-3 text-center w-12">Cr</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr onclick="openModal('MC 1102')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">MC 1102</td><td class="px-4 py-3 font-medium">Mathematics 2</td><td class="px-2 py-3 text-center font-bold text-blue-600">4</td></tr>
+                                <tr onclick="openModal('PY 1102')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">PY 1102</td><td class="px-4 py-3 font-medium">Engineering Physics</td><td class="px-2 py-3 text-center font-bold text-blue-600">3</td></tr>
+                                <tr onclick="openModal('CE 1103')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CE 1103</td><td class="px-4 py-3 font-medium">Engineering Mechanics</td><td class="px-2 py-3 text-center font-bold text-blue-600">4</td></tr>
+                                <tr onclick="openModal('ME 24104')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">ME 24104</td><td class="px-4 py-3 font-medium">Engineering Graphics</td><td class="px-2 py-3 text-center font-bold text-blue-600">1</td></tr>
+                                <tr onclick="openModal('CSE 24105')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">CSE 24105</td><td class="px-4 py-3 font-medium">Comp. Prog. & Problem Solving</td><td class="px-2 py-3 text-center font-bold text-blue-600">2</td></tr>
+                                <tr onclick="openModal('HUM 24106')" class="hover-row"><td class="px-4 py-3 font-mono text-xs font-bold text-slate-500">HUM 24106</td><td class="px-4 py-3 font-medium">Communication Skills</td><td class="px-2 py-3 text-center font-bold text-blue-600">1</td></tr>
+                                <tr class="bg-slate-50"><td colspan="3" class="px-4 py-2 text-[10px] font-bold uppercase text-slate-400 tracking-wider">Practicals</td></tr>
+                                <tr onclick="openModal('CE 24121')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">CE 24121</td><td class="px-4 py-3 text-slate-600">Engg. Mechanics Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('PHY 24122')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">PHY 24122</td><td class="px-4 py-3 text-slate-600">Physics Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('ME 24123')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">ME 24123</td><td class="px-4 py-3 text-slate-600">Engg. Graphics Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('CSE 24124')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">CSE 24124</td><td class="px-4 py-3 text-slate-600">Comp. Prog. Lab</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                                <tr onclick="openModal('SAS 24141')" class="hover-row"><td class="px-4 py-3 font-mono text-xs text-slate-500">SAS 24141</td><td class="px-4 py-3 text-slate-600">Life Skill / Health Ed.</td><td class="px-2 py-3 text-center font-bold">1</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-auto py-8 bg-white border-t border-slate-200 text-center">
+        <div class="flex flex-col items-center justify-center gap-4">
+            <p class="text-slate-500 text-sm">© <?php echo date("Y"); ?> MANIT Student Portal. Maintained by Technical Society.</p>
+        </div>
+    </footer>
+
+    <div id="subjectModal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <div class="modal-content bg-white rounded-2xl shadow-2xl w-full max-w-lg relative z-10 border border-slate-200">
+            <button onclick="closeModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 text-slate-500 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="p-6">
+                <div class="mb-6">
+                    <span id="modalCode" class="text-xs font-mono font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded"></span>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-slate-900 mt-2"></h3>
+                </div>
+
+                <div class="overflow-hidden rounded-xl border border-slate-200 mb-6">
+                    <table class="w-full text-sm text-center">
+                        <thead class="bg-slate-50 text-slate-500">
+                            <tr>
+                                <th class="py-3 border-r border-slate-200">Mid Term</th>
+                                <th class="py-3 border-r border-slate-200">Internal</th>
+                                <th class="py-3">End Term</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-800 bg-white font-semibold">
+                            <tr>
+                                <td id="markMid" class="py-3 border-r border-slate-100"></td>
+                                <td id="markInt" class="py-3 border-r border-slate-100"></td>
+                                <td id="markEnd" class="py-3"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl">
+                    <h4 class="text-sm font-bold text-slate-800 mb-2">Subject Description</h4>
+                    <p id="modalDesc" class="text-slate-600 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Database of Subjects (Strict Descriptions)
+        const db = {
+            'MC 1101': { t: 'Mathematics 1', m: '30', e: '70', i: '-', d: 'Topics include Calculus, Linear Algebra, Matrices (Rank, Eigenvalues), and Infinite Series. Essential for engineering calculations and modelling.' },
+            'MC 1102': { t: 'Mathematics 2', m: '30', e: '70', i: '-', d: 'Advanced topics covering Multivariable Calculus, Ordinary Differential Equations (ODE), Partial Differential Equations (PDE), and Complex Variables.' },
+            'PY 1102': { t: 'Engineering Physics', m: '30', e: '70', i: '-', d: 'Covers fundamental principles of Quantum Mechanics, Wave Optics, Lasers, Fiber Optics, and Introduction to Solid State Physics.' },
+            'CE 1103': { t: 'Engineering Mechanics', m: '30', e: '70', i: '-', d: 'Study of Statics, Dynamics, Force Systems, Friction, Centroids, Moment of Inertia, and Equilibrium of Rigid Bodies.' },
+            'ME 24104': { t: 'Engineering Graphics', m: '-', e: '50', i: '50', d: 'Visualizing engineering objects: Engineering Curves, Projections of Points, Lines, Planes, and Solids. Includes CAD software training.' },
+            'CSE 24105': { t: 'Comp. Prog. & Problem Solving', m: '30', e: '70', i: '-', d: 'Introduction to Programming logic, Algorithms, Flowcharts, C/C++ Syntax, Control Structures, Arrays, and Functions.' },
+            'HUM 24106': { t: 'Communication Skills', m: '30', e: '70', i: '-', d: 'Enhancing Technical Writing, Vocabulary, Grammar, Professional Speaking Skills, and Listening Comprehension.' },
+            'CHY 24107': { t: 'Engineering Chemistry', m: '30', e: '70', i: '-', d: 'Focuses on Water Chemistry, Fuels & Combustion, Lubricants, Polymers, Corrosion Science, and Spectroscopy techniques.' },
+            'EE 24108': { t: 'Basic Electrical & Electronics', m: '30', e: '70', i: '-', d: 'Principles of DC/AC Circuits, Theorems, Transformers, Electrical Machines, Diodes, and Digital Electronics basics.' },
+            'ME 24109': { t: 'Manufacturing Science', m: '30', e: '70', i: '-', d: 'Overview of Manufacturing Processes including Casting, Welding, Machining, Forming, and Advanced Manufacturing techniques.' },
+            'CHY 24110': { t: 'Environmental Science', m: '30', e: '70', i: '-', d: 'Study of Ecosystems, Natural Resources, Biodiversity, Pollution Control (Air, Water, Soil), and Sustainable Development.' },
+            'BSE 24111': { t: 'Biology for Engineers', m: '30', e: '70', i: '-', d: 'Introduction to Cell Biology, Genetics, Biomolecules, Enzymes, and Bio-inspired Engineering designs.' },
+            
+            // Labs
+            'CE 24121': { t: 'Engineering Mechanics Lab', m: '-', e: '40', i: '60', d: 'Practical verification of laws of mechanics, force polygons, friction coefficients, and beam reactions.' },
+            'PHY 24122': { t: 'Physics Lab', m: '-', e: '40', i: '60', d: 'Experiments on Optics (Newton Rings, Grating), Electricity (Energy Band Gap), and Modern Physics phenomena.' },
+            'ME 24123': { t: 'Engineering Graphics Lab', m: '-', e: '40', i: '60', d: 'Drafting sheets for projections and Hands-on practice with CAD software for 2D/3D modeling.' },
+            'CSE 24124': { t: 'Computer Programming Lab', m: '-', e: '40', i: '60', d: 'Coding assignments in C/C++ covering loops, arrays, pointers, structures, and file handling.' },
+            'SAS 24141': { t: 'Life Skill / Health Ed.', m: '-', e: '40', i: '60', d: 'Physical activities, yoga sessions, and soft skills workshops for holistic development.' },
+            'CHY 24125': { t: 'Chemistry Lab', m: '-', e: '40', i: '60', d: 'Water analysis (Hardness, Alkalinity), Titrations, Polymer synthesis, and Instrumental analysis.' },
+            'EE 24126': { t: 'Electrical & Elec. Lab', m: '-', e: '40', i: '60', d: 'Circuit analysis, Verification of KCL/KVL, Thevenin theorem, and characteristics of PN Junction Diodes.' },
+            'ME 24127': { t: 'Manufacturing Lab', m: '-', e: '40', i: '60', d: 'Workshop practice involving Carpentry, Fitting, Welding, Smithy, and machining operations.' },
+            'HUM 24128': { t: 'Language Lab', m: '-', e: '40', i: '60', d: 'Computer-aided language learning for Listening, Speaking, Phonetics, and Group Discussions.' },
+            'SAS 24143': { t: 'NSS / Yoga', m: '-', e: '40', i: '60', d: 'Social service activities (NSS) or Physical fitness through Yoga and Meditation.' }
+        };
+
+        function openModal(code) {
+            const data = db[code];
+            if (!data) return;
+
+            document.getElementById('modalCode').innerText = code;
+            document.getElementById('modalTitle').innerText = data.t;
+            document.getElementById('modalDesc').innerText = data.d;
+            document.getElementById('markMid').innerText = data.m;
+            document.getElementById('markInt').innerText = data.i;
+            document.getElementById('markEnd').innerText = data.e;
+
+            document.getElementById('subjectModal').classList.add('show');
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('subjectModal').classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        function showSemester(semId) {
+            // Hide all
+            document.getElementById('sem1').classList.add('hidden');
+            document.getElementById('sem2').classList.add('hidden');
+            
+            // Show selected
+            document.getElementById(semId).classList.remove('hidden');
+            
+            // Toggle Button Styles
+            const btn1 = document.getElementById('btn-sem1');
+            const btn2 = document.getElementById('btn-sem2');
+            
+            const activeClass = "bg-white text-blue-600 shadow-sm";
+            const inactiveClass = "text-slate-600 hover:text-slate-900 bg-transparent shadow-none";
+            
+            if (semId === 'sem1') {
+                btn1.className = `px-6 py-2 rounded-full font-semibold text-sm transition-all ${activeClass}`;
+                btn2.className = `px-6 py-2 rounded-full font-semibold text-sm transition-all ${inactiveClass}`;
+            } else {
+                btn2.className = `px-6 py-2 rounded-full font-semibold text-sm transition-all ${activeClass}`;
+                btn1.className = `px-6 py-2 rounded-full font-semibold text-sm transition-all ${inactiveClass}`;
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
